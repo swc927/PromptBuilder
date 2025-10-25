@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Builder by SWC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <header class="container">
+    <h1><span class="brand">Prompt Builder</span> by SWC</h1>
+    <p class="subtitle">Turn fuzzy intent into clear, copyable prompts for text, image, or video AI.</p>
+  </header>
+
+  <main class="container grid">
+    <section class="panel">
+      <div class="tabs" role="tablist" aria-label="Use case type">
+        <button class="tab active" data-tab="text" aria-selected="true">Text</button>
+        <button class="tab" data-tab="image" aria-selected="false">Image</button>
+        <button class="tab" data-tab="video" aria-selected="false">Video</button>
+      </div>
+
+      <form id="builderForm">
+        <div class="row">
+          <label for="intent">What do you want the AI to do</label>
+          <textarea id="intent" rows="3" placeholder="Summarise a 10 page report for executives..."></textarea>
+        </div>
+
+        <div class="row two-col">
+          <div>
+            <label for="audience">Audience</label>
+            <input id="audience" type="text" placeholder="Executives, primary school students, developers">
+          </div>
+          <div>
+            <label for="tone">Tone</label>
+            <select id="tone">
+              <option value="">Choose</option>
+              <option>Formal</option>
+              <option>Casual</option>
+              <option>Persuasive</option>
+              <option>Inquisitive</option>
+              <option>Playful</option>
+              <option>Academic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row two-col">
+          <div>
+            <label for="format">Output format</label>
+            <select id="format">
+              <option value="">Choose</option>
+              <option>Bullet points</option>
+              <option>Short paragraph</option>
+              <option>Long form article</option>
+              <option>Table</option>
+              <option>Code snippet</option>
+              <option>JSON</option>
+            </select>
+          </div>
+          <div>
+            <label for="length">Target length</label>
+            <select id="length">
+              <option value="">Choose</option>
+              <option>Very short</option>
+              <option>Short</option>
+              <option>Medium</option>
+              <option>Long</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="constraints">Constraints</label>
+          <input id="constraints" type="text" placeholder="Include citations. Avoid jargon. Use British English.">
+        </div>
+
+        <div class="row">
+          <label for="examples">Examples or references</label>
+          <textarea id="examples" rows="3" placeholder="Example outline, links, styles to emulate"></textarea>
+        </div>
+
+        <div class="row">
+          <label>Keywords</label>
+          <div class="chips" id="keywords"></div>
+          <input id="keywordInput" type="text" placeholder="Type a keyword and press Enter">
+        </div>
+
+        <fieldset class="row conditional" data-for="image">
+          <legend>Image options</legend>
+          <div class="row two-col">
+            <div>
+              <label for="imgStyle">Style</label>
+              <select id="imgStyle">
+                <option value="">Choose</option>
+                <option>Photo realistic</option>
+                <option>Studio portrait</option>
+                <option>Flat illustration</option>
+                <option>3D render</option>
+                <option>Watercolour</option>
+                <option>Cyberpunk</option>
+                <option>Anime</option>
+              </select>
+            </div>
+            <div>
+              <label for="imgAspect">Aspect ratio</label>
+              <select id="imgAspect">
+                <option value="">Choose</option>
+                <option>1:1</option>
+                <option>3:2</option>
+                <option>16:9</option>
+                <option>9:16</option>
+                <option>4:5</option>
+              </select>
+            </div>
+          </div>
+          <div class="row two-col">
+            <div>
+              <label for="imgCamera">Camera or lens</label>
+              <input id="imgCamera" type="text" placeholder="35mm, f1.8, bokeh, long exposure">
+            </div>
+            <div>
+              <label for="imgNegative">Avoid</label>
+              <input id="imgNegative" type="text" placeholder="Blurry, watermark, extra fingers">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="row conditional" data-for="video">
+          <legend>Video options</legend>
+          <div class="row two-col">
+            <div>
+              <label for="vidDuration">Duration</label>
+              <select id="vidDuration">
+                <option value="">Choose</option>
+                <option>5 seconds</option>
+                <option>10 seconds</option>
+                <option>15 seconds</option>
+                <option>30 seconds</option>
+                <option>60 seconds</option>
+              </select>
+            </div>
+            <div>
+              <label for="vidFormat">Format</label>
+              <select id="vidFormat">
+                <option value="">Choose</option>
+                <option>Vertical</option>
+                <option>Square</option>
+                <option>Horizontal</option>
+              </select>
+            </div>
+          </div>
+          <div class="row two-col">
+            <div>
+              <label for="vidShots">Key shots</label>
+              <input id="vidShots" type="text" placeholder="Close up of hands, wide establishing, cutaway">
+            </div>
+            <div>
+              <label for="vidAudio">Audio direction</label>
+              <input id="vidAudio" type="text" placeholder="Voiceover in calm tone, lo fi background music">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="row two-col">
+          <div>
+            <label for="model">Target model</label>
+            <input id="model" type="text" placeholder="e.g., GPT 5, Claude, Midjourney, Stable Diffusion, Sora">
+          </div>
+          <div>
+            <label for="system">System or role</label>
+            <input id="system" type="text" placeholder="You are a meticulous editor...">
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="generateBtn" type="button" class="btn primary">Generate prompt</button>
+          <button id="resetBtn" type="button" class="btn ghost">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel output-panel">
+      <h2>Output</h2>
+      <div class="output-toolbar">
+        <select id="templateSelect" title="Template">
+          <option value="auto">Auto assemble</option>
+          <option value="text">Text template</option>
+          <option value="image">Image template</option>
+          <option value="video">Video template</option>
+        </select>
+        <button id="copyBtn" class="btn small">Copy</button>
+        <button id="downloadBtn" class="btn small">Download .txt</button>
+      </div>
+      <textarea id="output" rows="20" placeholder="Your prompt will appear here"></textarea>
+
+      <details class="tips">
+        <summary>Quick tips</summary>
+        <ul>
+          <li>Be specific with nouns and verbs instead of adjectives.</li>
+          <li>Give one clear goal per prompt.</li>
+          <li>Share constraints and examples. Models love structure.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div>Made with care. No account. No tracking.</div>
+    <div><a href="#" id="exportSettings">Export settings</a> · <a href="#" id="importSettings">Import settings</a></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
