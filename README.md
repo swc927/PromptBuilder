@@ -34,3 +34,7 @@ prompt-builder-by-swc/
 The form captures user intent and options. JavaScript assembles a final prompt string based on the active tab and selections. The template dropdown lets you force a specific assembler or use auto which matches the active tab.
 
 Everything runs in browser memory. There is no tracking or analytics.
+
+## Tool update
+
+Show prompt character and word counts while editing and generating content.

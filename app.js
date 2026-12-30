@@ -263,3 +263,16 @@ initTabs();
 initKeywords();
 initActions();
 updateConditionalFields();
+
+;(() => {
+  const box = document.getElementById('output');
+  const size = document.createElement('output');
+  box.after(size);
+  const refresh = () => {
+    const count = box.value.match(/\S+/g)?.length || 0;
+    size.textContent = count + ' words · ' + Array.from(box.value).length + ' characters';
+  };
+  box.addEventListener('input', refresh);
+  document.addEventListener('click', () => setTimeout(refresh, 0));
+  refresh();
+})();
